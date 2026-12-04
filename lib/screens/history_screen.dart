@@ -93,10 +93,12 @@ class HistoryScreen extends StatelessWidget {
                             ListTile(
                               dense: true,
                               title: Text('${l.quantity} × ${l.productName}'),
-                              subtitle: Text([
-                                ...l.options,
-                                if (l.note.isNotEmpty) '» ${l.note}',
-                              ].join(' · ')),
+                              subtitle: l.options.isEmpty && l.note.isEmpty
+                                  ? null
+                                  : Text([
+                                      ...l.options,
+                                      if (l.note.isNotEmpty) '» ${l.note}',
+                                    ].join(' · ')),
                               trailing: Text(formatPrice(l.total)),
                             ),
                           if (o.note.isNotEmpty)

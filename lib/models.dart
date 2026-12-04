@@ -32,6 +32,17 @@ class OptionGroup {
 
   String labelFor(OptionChoice c) => '$prefix${c.name}';
 
+  /// Copie du groupe avec de nouveaux suppléments (un par choix, en centimes).
+  OptionGroup withPrices(List<int> deltas) => OptionGroup(
+        name: name,
+        required: required,
+        prefix: prefix,
+        choices: [
+          for (var i = 0; i < choices.length; i++)
+            OptionChoice(choices[i].name, i < deltas.length ? deltas[i] : choices[i].priceDelta),
+        ],
+      );
+
   Map<String, dynamic> toJson() => {
         'name': name,
         'required': required,
@@ -56,7 +67,7 @@ class Product {
   String description;
   int price; // prix de base en centimes
   bool available;
-  final List<OptionGroup> optionGroups;
+  List<OptionGroup> optionGroups;
 
   Product({
     required this.id,

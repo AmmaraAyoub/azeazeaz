@@ -164,4 +164,18 @@ void main() {
     s.resetMenu();
     expect(s.products.length, n);
   });
+
+  test('modifier les suppléments des options', () async {
+    final s = await newState();
+    final pizza = byId(s, 'pz_chicken');
+    s.updateProduct(pizza, price: 650, optionPrices: [
+      [0, 250]
+    ]);
+    s.addToCart(pizza, choices: [pizza.optionGroups[0].choices[1]]);
+    expect(s.cart.single.unitPrice, 900);
+    // Les autres pizzas ne changent pas.
+    expect(byId(s, 'pz_chef').optionGroups[0].choices[1].priceDelta, 200);
+    final s2 = await newState();
+    expect(byId(s2, 'pz_chicken').optionGroups[0].choices[1].priceDelta, 250);
+  });
 }

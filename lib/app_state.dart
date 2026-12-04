@@ -98,12 +98,25 @@ class AppState extends ChangeNotifier {
       products.where((p) => p.category == category).toList();
 
   void updateProduct(Product p,
-      {String? name, String? category, String? description, int? price, bool? available}) {
+      {String? name,
+      String? category,
+      String? description,
+      int? price,
+      bool? available,
+      List<List<int>>? optionPrices}) {
     if (name != null) p.name = name;
     if (category != null) p.category = category;
     if (description != null) p.description = description;
     if (price != null) p.price = price;
     if (available != null) p.available = available;
+    if (optionPrices != null) {
+      p.optionGroups = [
+        for (var i = 0; i < p.optionGroups.length; i++)
+          i < optionPrices.length
+              ? p.optionGroups[i].withPrices(optionPrices[i])
+              : p.optionGroups[i],
+      ];
+    }
     _saveMenu();
     notifyListeners();
   }

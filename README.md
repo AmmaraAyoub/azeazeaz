@@ -5,9 +5,13 @@ Application Android (tablette, côté vendeur) pour prendre les commandes du res
 
 | Prise de commande | Options d'un produit |
 |---|---|
-| ![](docs/captures/1_commande.png) | ![](docs/captures/2_options.png) |
+| ![](docs/captures/01_commande_poulet.png) | ![](docs/captures/04_options_croosty.png) |
 | **Commandes en cours** | **Historique** |
-| ![](docs/captures/3_en_cours.png) | ![](docs/captures/4_historique.png) |
+| ![](docs/captures/05_commandes_en_cours.png) | ![](docs/captures/08_historique.png) |
+| **Menu** | **Modifier un prix / les suppléments** |
+| ![](docs/captures/09_menu.png) | ![](docs/captures/11_modifier_supplements.png) |
+
+Toutes les captures : [docs/captures](docs/captures).
 
 ## Fonctionnalités
 
@@ -22,7 +26,8 @@ Application Android (tablette, côté vendeur) pour prendre les commandes du res
   - Modifier, annuler, ou marquer **Terminée**.
 - **Historique du jour** : commandes terminées / annulées, nombre de commandes et total encaissé.
   - **Remettre en cours** une commande validée par erreur (les cases cochées sont conservées).
-- **Menu** : modifier un prix, mettre un produit en rupture, ajouter / supprimer un produit,
+- **Menu** : modifier un prix et les suppléments des options (grande taille, gratiné, menu…),
+  mettre un produit en rupture, ajouter / supprimer un produit,
   revenir au menu d'origine.
 - Fonctionne **sans internet** : tout est enregistré sur la tablette.
   L'historique est conservé 7 jours. Numéro de commande remis à 1 chaque jour.

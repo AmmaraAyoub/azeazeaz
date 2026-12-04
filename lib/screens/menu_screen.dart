@@ -153,10 +153,23 @@ class _ProductEditDialogState extends State<ProductEditDialog> {
       text: widget.product == null
           ? ''
           : formatPrice(widget.product!.price).replaceAll(' €', ''));
+  // Un champ par supplément d'option (groupe -> choix).
+  late final List<List<TextEditingController>> _optCtrls = [
+    for (final g in widget.product?.optionGroups ?? const <OptionGroup>[])
+      [
+        for (final c in g.choices)
+          TextEditingController(text: formatPrice(c.priceDelta).replaceAll(' €', '')),
+      ],
+  ];
   String? _error;
 
   @override
   void dispose() {
+    for (final row in _optCtrls) {
+      for (final c in row) {
+        c.dispose();
+      }
+    }
     _name.dispose();
     _category.dispose();
     _desc.dispose();
@@ -172,13 +185,26 @@ class _ProductEditDialogState extends State<ProductEditDialog> {
       setState(() => _error = 'Nom, catégorie et prix valide obligatoires.');
       return;
     }
+    final optionPrices = [
+      for (final row in _optCtrls) [for (final c in row) parsePrice(c.text)],
+    ];
+    if (optionPrices.any((row) => row.any((v) => v == null))) {
+      setState(() => _error = 'Un supplément est invalide (ex : 2 ou 1,50).');
+      return;
+    }
     final p = widget.product;
     if (p == null) {
       widget.state.addProduct(
           name: name, category: category, price: price, description: _desc.text.trim());
     } else {
       widget.state.updateProduct(p,
-          name: name, category: category, price: price, description: _desc.text.trim());
+          name: name,
+          category: category,
+          price: price,
+          description: _desc.text.trim(),
+          optionPrices: [
+            for (final row in optionPrices) [for (final v in row) v!],
+          ]);
     }
     Navigator.pop(context);
   }
@@ -189,7 +215,7 @@ class _ProductEditDialogState extends State<ProductEditDialog> {
     return AlertDialog(
       title: Text(widget.product == null ? 'Nouveau produit' : 'Modifier le produit'),
       content: SizedBox(
-        width: 480,
+        width: 520,
         child: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -238,6 +264,41 @@ class _ProductEditDialogState extends State<ProductEditDialog> {
                 maxLines: 2,
                 decoration: const InputDecoration(labelText: 'Description (facultatif)'),
               ),
+              if (hasOptions) ...[
+                const SizedBox(height: 20),
+                const Text('Suppléments des options (€)',
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                const Text('0 = pas de supplément', style: TextStyle(fontSize: 12)),
+                for (var g = 0; g < _optCtrls.length; g++) ...[
+                  Padding(
+                    padding: const EdgeInsets.only(top: 12, bottom: 4),
+                    child: Text(widget.product!.optionGroups[g].name,
+                        style: const TextStyle(fontWeight: FontWeight.w600)),
+                  ),
+                  Wrap(
+                    spacing: 10,
+                    runSpacing: 10,
+                    children: [
+                      for (var c = 0; c < _optCtrls[g].length; c++)
+                        SizedBox(
+                          width: 145,
+                          child: TextField(
+                            controller: _optCtrls[g][c],
+                            keyboardType:
+                                const TextInputType.numberWithOptions(decimal: true),
+                            decoration: InputDecoration(
+                              labelText: widget.product!.optionGroups[g].choices[c].name,
+                              prefixText: '+ ',
+                              suffixText: '€',
+                              isDense: true,
+                              border: const OutlineInputBorder(),
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                ],
+              ],
               if (_error != null)
                 Padding(
                   padding: const EdgeInsets.only(top: 12),
