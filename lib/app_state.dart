@@ -42,10 +42,16 @@ class AppState extends ChangeNotifier {
   }
 
   static Future<AppState> create() async {
-    final state = AppState(
-      await SharedPreferences.getInstance(),
-      history: await HistoryStore.open(),
-    );
+    SharedPreferences prefs;
+    try {
+      prefs = await SharedPreferences.getInstance();
+    } catch (_) {
+      // Navigateur sans stockage disponible (version web) : données en mémoire.
+      // ignore: invalid_use_of_visible_for_testing_member
+      SharedPreferences.setMockInitialValues({});
+      prefs = await SharedPreferences.getInstance();
+    }
+    final state = AppState(prefs, history: await openHistoryStore());
     await state.archiveOldOrders();
     return state;
   }

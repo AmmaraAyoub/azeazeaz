@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:atelier18_caisse/app_state.dart';
-import 'package:atelier18_caisse/history_store.dart';
+import 'package:atelier18_caisse/file_history_store.dart';
 import 'package:atelier18_caisse/models.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -16,7 +16,7 @@ void main() {
   tearDown(() => tmp.delete(recursive: true));
 
   Future<AppState> newState(DateTime Function() now) async =>
-      AppState(await SharedPreferences.getInstance(), now: now, history: HistoryStore(tmp));
+      AppState(await SharedPreferences.getInstance(), now: now, history: FileHistoryStore(tmp));
 
   Product byId(AppState s, String id) => s.products.firstWhere((p) => p.id == id);
 
@@ -66,7 +66,7 @@ void main() {
   });
 
   test("l'archive est purgée après un an", () async {
-    final store = HistoryStore(tmp);
+    final store = FileHistoryStore(tmp);
     final o = Order(id: 'x', number: 1, createdAt: DateTime(2025, 1, 1), lines: [], status: OrderStatus.done);
     await store.append(DateTime(2025, 1, 1), [o]);
     await store.append(DateTime(2026, 6, 1), [o]);
