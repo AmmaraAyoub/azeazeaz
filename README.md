@@ -24,14 +24,15 @@ Toutes les captures : [docs/captures](docs/captures).
   - Chaque article se **coche / décoche** quand il est prêt (barre de progression).
   - Couleur selon l'attente (orange après 15 min, rouge après 25 min).
   - Modifier, annuler, ou marquer **Terminée**.
-- **Historique du jour** : commandes terminées / annulées, nombre de commandes et total encaissé.
+- **Historique par date** : aujourd'hui par défaut, ou n'importe quel jour passé (jour précédent / suivant,
+  ou liste des jours avec leur total) : commandes terminées / annulées, nombre de commandes et total encaissé.
   - **Remettre en cours** une commande validée par erreur (les cases cochées sont conservées).
 - **Menu** : ajouter / modifier / supprimer un produit, son prix et ses options
   (groupes de choix comme Taille ou Sauce, avec suppléments ; copie des options d'un autre produit),
   mettre un produit en rupture,
   revenir au menu d'origine.
 - Fonctionne **sans internet** : tout est enregistré sur la tablette.
-  L'historique est conservé 7 jours. Numéro de commande remis à 1 chaque jour.
+  L'historique est conservé 1 an (un fichier par jour). Numéro de commande remis à 1 chaque jour (à minuit).
 - Écran en paysage, ne se met pas en veille.
 
 ## Récupérer l'APK

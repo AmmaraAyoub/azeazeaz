@@ -23,3 +23,13 @@ String formatElapsed(Duration d) {
   if (d.inMinutes < 60) return '${d.inMinutes} min';
   return '${d.inHours} h ${(d.inMinutes % 60).toString().padLeft(2, '0')}';
 }
+
+const _jours = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'];
+const _mois = [
+  'janvier', 'février', 'mars', 'avril', 'mai', 'juin',
+  'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre',
+];
+
+/// "vendredi 4 décembre 2026"
+String formatDayLong(DateTime d) =>
+    '${_jours[d.weekday - 1]} ${d.day} ${_mois[d.month - 1]} ${d.year}';
