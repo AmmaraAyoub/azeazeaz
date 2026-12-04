@@ -103,12 +103,14 @@ class AppState extends ChangeNotifier {
       String? description,
       int? price,
       bool? available,
-      List<List<int>>? optionPrices}) {
+      List<List<int>>? optionPrices,
+      List<OptionGroup>? optionGroups}) {
     if (name != null) p.name = name;
     if (category != null) p.category = category;
     if (description != null) p.description = description;
     if (price != null) p.price = price;
     if (available != null) p.available = available;
+    if (optionGroups != null) p.optionGroups = List.of(optionGroups);
     if (optionPrices != null) {
       p.optionGroups = [
         for (var i = 0; i < p.optionGroups.length; i++)
@@ -126,6 +128,7 @@ class AppState extends ChangeNotifier {
     required String category,
     required int price,
     String description = '',
+    List<OptionGroup> optionGroups = const [],
   }) {
     products.add(Product(
       id: 'custom_${_newId()}',
@@ -133,6 +136,7 @@ class AppState extends ChangeNotifier {
       category: category,
       price: price,
       description: description,
+      optionGroups: List.of(optionGroups),
     ));
     _saveMenu();
     notifyListeners();

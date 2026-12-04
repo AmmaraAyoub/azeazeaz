@@ -178,4 +178,27 @@ void main() {
     final s2 = await newState();
     expect(byId(s2, 'pz_chicken').optionGroups[0].choices[1].priceDelta, 250);
   });
+
+  test('nouveau produit avec options', () async {
+    final s = await newState();
+    s.addProduct(
+      name: 'Pizza Kebab',
+      category: 'Pizzas',
+      price: 700,
+      optionGroups: const [
+        OptionGroup(name: 'Taille', choices: [OptionChoice('Petite'), OptionChoice('Grande', 250)]),
+        OptionGroup(
+            name: 'Supplément', required: false, choices: [OptionChoice('Œuf', 50)]),
+      ],
+    );
+    final p = s.products.last;
+    s.addToCart(p, choices: [p.optionGroups[0].choices[1], p.optionGroups[1].choices[0]]);
+    expect(s.cart.single.unitPrice, 1000);
+    expect(s.cart.single.options, ['Grande', 'Œuf']);
+
+    // Suppression d'un groupe d'options
+    s.updateProduct(p, optionGroups: [p.optionGroups[0]]);
+    final s2 = await newState();
+    expect(s2.products.last.optionGroups.single.name, 'Taille');
+  });
 }
