@@ -67,6 +67,10 @@ class _OrdersScreenState extends State<OrdersScreen> {
   }
 }
 
+/// Couleurs du mode de service, pour les reconnaître d'un coup d'œil.
+const takeawayColor = Color(0xFF6A1B9A); // violet
+const dineInColor = Color(0xFF1565C0); // bleu
+
 class OrderCard extends StatelessWidget {
   final Order order;
   final AppState state;
@@ -88,12 +92,37 @@ class OrderCard extends StatelessWidget {
     }
     final progress = order.lines.isEmpty ? 0.0 : order.doneCount / order.lines.length;
 
+    final modeColor = order.takeaway ? takeawayColor : dineInColor;
+
     return Card(
       clipBehavior: Clip.antiAlias,
       elevation: 2,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+        side: BorderSide(color: modeColor, width: 3),
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          // Bande de couleur : à emporter (violet) / sur place (bleu).
+          Container(
+            color: modeColor,
+            padding: const EdgeInsets.symmetric(vertical: 7),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(order.takeaway ? Icons.shopping_bag : Icons.restaurant,
+                    color: Colors.white, size: 22),
+                const SizedBox(width: 8),
+                Text(order.takeaway ? 'À EMPORTER' : 'SUR PLACE',
+                    style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 18,
+                        fontWeight: FontWeight.w900,
+                        letterSpacing: 1)),
+              ],
+            ),
+          ),
           Container(
             color: headerColor,
             padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
@@ -107,12 +136,6 @@ class OrderCard extends StatelessWidget {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w900)),
-                    ),
-                    Chip(
-                      visualDensity: VisualDensity.compact,
-                      avatar: Icon(order.takeaway ? Icons.shopping_bag : Icons.restaurant,
-                          size: 18),
-                      label: Text(order.takeaway ? 'Emporter' : 'Sur place'),
                     ),
                   ],
                 ),
